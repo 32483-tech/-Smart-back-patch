@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEUROFLEX | Smart Back Recovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Lexend:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#003352",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0b0f12",
+                        "background": "#101417",
+                        "surface-bright": "#36393d",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "primary": "#82cfff",
+                        "outline": "#87929b",
+                        "secondary": "#97deff",
+                        "on-secondary-fixed-variant": "#004d64",
+                        "inverse-primary": "#00658d",
+                        "primary-fixed-dim": "#82cfff",
+                        "tertiary": "#95ccff",
+                        "error-container": "#93000a",
+                        "surface": "#101417",
+                        "on-primary-container": "#003e58",
+                        "on-tertiary-container": "#003c60",
+                        "secondary-fixed": "#bee9ff",
+                        "tertiary-container": "#56a9ec",
+                        "surface-variant": "#323539",
+                        "primary-container": "#00aeef",
+                        "inverse-on-surface": "#2d3134",
+                        "surface-container": "#1d2023",
+                        "surface-dim": "#101417",
+                        "surface-container-high": "#272a2e",
+                        "on-secondary-fixed": "#001f2a",
+                        "on-primary": "#00344b",
+                        "tertiary-fixed-dim": "#95ccff",
+                        "on-background": "#e1e2e7",
+                        "secondary-fixed-dim": "#68d3ff",
+                        "on-surface-variant": "#bdc8d1",
+                        "surface-tint": "#82cfff",
+                        "on-surface": "#e1e2e7",
+                        "outline-variant": "#3e4850",
+                        "on-tertiary-fixed-variant": "#004a75",
+                        "surface-container-low": "#191c1f",
+                        "secondary-container": "#00c8fe",
+                        "tertiary-fixed": "#cde5ff",
+                        "on-primary-fixed": "#001e2d",
+                        "surface-container-highest": "#323539",
+                        "inverse-surface": "#e1e2e7",
+                        "primary-fixed": "#c6e7ff",
+                        "on-tertiary-fixed": "#001d32",
+                        "on-secondary": "#003546",
+                        "on-primary-fixed-variant": "#004c6b",
+                        "on-secondary-container": "#005068"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "20px",
+                        "grid-pattern-size": "32px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "container-padding-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Lexend", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Lexend", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-lg": ["Lexend", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(11, 17, 23, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(0, 174, 239, 0.3);
+            border-left: 1px solid rgba(0, 174, 239, 0.1);
+            border-right: 1px solid rgba(0, 174, 239, 0.05);
+            border-bottom: 1px solid rgba(0, 174, 239, 0.05);
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px rgba(0, 174, 239, 0.3);
+        }
+        .blueprint-bg {
+            background-color: #070A0D;
+            background-image: 
+                linear-gradient(rgba(0, 174, 239, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 174, 239, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #82cfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-[#070A0D] text-on-surface font-body-sm min-h-screen blueprint-bg">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-primary/30 shadow-2xl flex items-center justify-between px-container-desktop h-20 w-full max-w-none md:px-container-padding-mobile">
+<button class="text-primary hover:bg-primary/10 transition-all duration-300 rounded-full p-2 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="font-display-lg text-display-lg tracking-tighter text-primary drop-shadow-[0_0_15px_rgba(0,174,239,0.4)] md:font-display-lg-mobile md:text-display-lg-mobile">SMART BACK PATCH</div>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-4 py-2 rounded-full hover:bg-primary/90 transition-colors shadow-[0_0_15px_rgba(0,174,239,0.4)] scale-95 active:scale-90 transition-transform">
+            ช้อปเลย
+        </button>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex flex-col items-center justify-center px-container-padding-mobile md:px-container-padding-desktop py-20 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-base">
+<span class="font-label-caps text-label-caps text-primary tracking-widest px-4 py-1 rounded-full border border-primary/30 bg-primary/5">เทคโนโลยีการฟื้นฟูหลังอัจฉริยะ</span>
+<h1 class="font-display-lg text-display-lg md:font-display-lg-mobile md:text-display-lg-mobile text-gradient mt-6 mb-4">การผ่อนคลาย ที่ถูกออกแบบใหม่เหนือระดับ</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">เทคโนโลยีสวมใส่ขั้นสูงที่ออกแบบมาเพื่อมอบความสบายและการฟื้นฟูเฉพาะจุด ไม่ว่าวันของคุณจะเป็นอย่างไร</p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-8 py-4 rounded-full hover:bg-primary transition-colors glow-effect w-full sm:w-auto">
+                        ช้อปเลย
+                    </button>
+<button class="glass-panel text-primary font-label-caps text-label-caps px-8 py-4 rounded-full hover:bg-primary/10 transition-colors w-full sm:w-auto">
+                        สำรวจเทคโนโลยี
+                    </button>
+</div>
+</div>
+<div class="relative mt-16 w-full max-w-3xl mx-auto z-10 group">
+<!-- Multi-layered Glow Background -->
+<div class="absolute -inset-4 bg-primary/10 blur-[100px] rounded-full opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
+<!-- Premium Glass Frame -->
+<div class="relative glass-panel rounded-xl p-8 border border-primary/30 shadow-[0_0_30px_rgba(0,174,239,0.2)] backdrop-blur-xl bg-surface-bright/10 overflow-hidden">
+<!-- Technical Corner Accents -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary/40 rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary/40 rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary/40 rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary/40 rounded-br-lg"></div>
+<!-- Subtle Grid Overlay for 'Engineered' look -->
+<div class="absolute inset-0 blueprint-bg opacity-20 pointer-events-none"></div>
+<!-- Product Image -->
+<div class="relative z-10 flex items-center justify-center h-[400px] transition-transform duration-700 hover:scale-105">
+<img alt="อุปกรณ์ SMART BACK PATCH" class="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,174,239,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFXXBtgVUFBQwknNcVrMxdC3SIwKtXCWxvfdPz-LT8koUN0Ahl4PzZ2EvoSqcAj7AoeGGO-7xUb9swg-d4IcnI1qeXLi6t781epmdRcVCVKKtA2c37FhYMXVje2qh3Ajg2zQV8Ly20RYC8srRy1pD5hnVsyeUXXA1nNik2yj6RJhDdZQA9jbSZFPj0TpoqnpIl9mHEPbHtE3i2EekMWPIQDc6F92v-YF7OZYsN1zBfaOxoAlGycdthnL8XGiHb6JZzcMU"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Strip -->
+<section class="border-y border-primary/20 bg-background/50 backdrop-blur-sm py-8">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'wght' 300;">my_location</span>
+<span class="font-label-caps text-label-caps text-on-surface">ตรงจุด</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'wght' 300;">vital_signs</span>
+<span class="font-label-caps text-label-caps text-on-surface">สวมใส่ได้จริง</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'wght' 300;">memory</span>
+<span class="font-label-caps text-label-caps text-on-surface">อัจฉริยะ</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'wght' 300;">spa</span>
+<span class="font-label-caps text-label-caps text-on-surface">สะดวกสบาย</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Target Groups Section -->
+<section class="py-24 px-container-padding-mobile md:px-container-padding-desktop relative">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">เหมาะสำหรับใคร?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">ออกแบบมาสำหรับผู้ที่ต้องการบรรเทาความตึงเครียดของกล้ามเนื้อ ไม่ว่าจะจากกิจวัตรประจำวันหรือไลฟ์สไตล์ที่แอคทีฟ</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Primary Targets -->
+<div class="glass-panel rounded-xl p-8 border border-primary/30">
+<h3 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined">group</span>
+                    กลุ่มเป้าหมายหลัก
+                </h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary">work</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">พนักงานออฟฟิศ</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">นั่งทำงาน 6-10 ชั่วโมงต่อวัน เสี่ยงต่ออาการปวดหลัง คอ และไหล่จากออฟฟิศซินโดรม</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">นักเรียนนักศึกษา</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">เรียนออนไลน์หรือทำการบ้านเป็นเวลานานจนทำให้กล้ามเนื้อเมื่อยล้า</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary">personal_injury</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">ผู้ป่วยออฟฟิศซินโดรม</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ปวดเรื้อรังบริเวณหลัง คอ หรือไหล่ที่ต้องการการบรรเทาโดยไม่ใช้ยา</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Targets -->
+<div class="glass-panel rounded-xl p-8 border border-primary/30">
+<h3 class="font-headline-md text-headline-md text-secondary mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined">diversity_1</span>
+                    กลุ่มเป้าหมายรอง
+                </h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="bg-secondary/10 p-3 rounded-lg border border-secondary/30">
+<span class="material-symbols-outlined text-secondary">elderly</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">ผู้สูงอายุ</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">มีอาการปวดเมื่อยตามวัยหรือกล้ามเนื้ออ่อนแรงต้องการการบำบัดที่ปลอดภัยและใช้งานง่าย</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-secondary/10 p-3 rounded-lg border border-secondary/30">
+<span class="material-symbols-outlined text-secondary">construction</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">ผู้ใช้แรงงาน</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ทำงานที่ต้องใช้แรงกายหนักจนทำให้กล้ามเนื้อปวดเมื่อยและต้องการการฟื้นฟู</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-secondary/10 p-3 rounded-lg border border-secondary/30">
+<span class="material-symbols-outlined text-secondary">fitness_center</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">นักกีฬา</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ฝึกซ้อมเป็นประจำต้องการการฟื้นฟูกล้ามเนื้อ ลดความเหนื่อยล้า และเตรียมพร้อม</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Specs Section -->
+<section class="py-24 px-container-padding-mobile md:px-container-padding-desktop relative bg-surface-container-lowest/50">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">โครงสร้างอัจฉริยะของ SMART BACK PATCH</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative h-[400px] flex items-center justify-center p-8">
+<img alt="รายละเอียดอุปกรณ์ SMART BACK PATCH" class="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,174,239,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiX7NXMAynO2ZrjGivApVgRc0e4plk1eY2dYsH67vwRfqRcA8FseKpkUjjyjIrEeFfi1NPTlTHJR5QjqoNBEClOI5r_dznPZcvm0CYECVhkfpAgJqKmcRh5jY78cN2gyHY0DVQFfP71iLaXWCrG3Ru_9DloXZhGQ_ey3hynGRK11sgtwIDRRvNRySCsx5TBMHzhb2tPEidjDw30QmDjQPCz6_nz25Cp54TjiqGON3aSa0FtZz8YIP9sj-V8QAmt62K_Q0"/>
+</div>
+<div class="flex flex-col gap-6">
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-primary">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-2">1. หน้าจอแสดงผล</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">แสดงระดับความเข้มข้น โหมดการทำงาน และสถานะแบตเตอรี่อย่างชัดเจน</p>
+</div>
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-secondary">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-2">2. ชุดควบคุม</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ปุ่ม +/- ใช้งานง่ายสำหรับปรับความเข้มข้น เปลี่ยนโหมดกระตุ้นกล้ามเนื้อ และตั้งเวลา</p>
+</div>
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-primary">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-2">3. ระบบ EMS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">เทคโนโลยี EMS ขั้นสูงส่งกระแสไฟฟ้าสลับเพื่อหดและคลายกล้ามเนื้อ บรรเทาอาการปวดอย่างล้ำลึก</p>
+</div>
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-secondary">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-2">4. แผ่นเจล/อิเล็กโทรด</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">แผ่นเจลนำไฟฟ้าช่วยกระจายคลื่นไฟฟ้าไปยังเนื้อเยื่อกล้ามเนื้อได้อย่างสม่ำเสมอ</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technology Section (Expanded Workflow) -->
+<section class="py-32 px-container-padding-mobile md:px-container-padding-desktop relative">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">วิธีการทำงาน: กระบวนการทางเทคนิค</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative h-[500px] glass-panel rounded-xl overflow-hidden flex items-center justify-center p-8">
+<div class="flex flex-col gap-4 w-full">
+<div class="flex items-center gap-4 bg-surface/50 p-4 rounded-lg border border-outline/20">
+<span class="material-symbols-outlined text-primary text-2xl">memory</span>
+<div><p class="text-on-surface font-semibold">1. ตัวควบคุม</p><p class="text-sm text-on-surface-variant">Arduino/ESP32 เริ่มการทำงาน</p></div>
+</div>
+<div class="flex justify-center"><span class="material-symbols-outlined text-primary">arrow_downward</span></div>
+<div class="flex items-center gap-4 bg-surface/50 p-4 rounded-lg border border-outline/20">
+<span class="material-symbols-outlined text-primary text-2xl">sensors</span>
+<div><p class="text-on-surface font-semibold">2. การอ่านข้อมูล</p><p class="text-sm text-on-surface-variant">เก็บข้อมูลเซ็นเซอร์</p></div>
+</div>
+<div class="flex justify-center"><span class="material-symbols-outlined text-primary">arrow_downward</span></div>
+<div class="flex items-center gap-4 bg-surface/50 p-4 rounded-lg border border-outline/20">
+<span class="material-symbols-outlined text-primary text-2xl">cloud_upload</span>
+<div><p class="text-on-surface font-semibold">3. ส่งข้อมูลขึ้นคลาวด์</p><p class="text-sm text-on-surface-variant">เรียลไทม์ผ่าน Blynk Cloud</p></div>
+</div>
+<div class="flex justify-center"><span class="material-symbols-outlined text-primary">arrow_downward</span></div>
+<div class="flex items-center gap-4 bg-surface/50 p-4 rounded-lg border border-outline/20">
+<span class="material-symbols-outlined text-primary text-2xl">bolt</span>
+<div><p class="text-on-surface font-semibold">4. การกระตุ้น</p><p class="text-sm text-on-surface-variant">ส่งออก TENS/EMS</p></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="glass-panel rounded-xl p-8 transform hover:translate-x-2 transition-transform duration-300">
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary">target</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-lg">ระบบควบคุมอัจฉริยะ</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ขับเคลื่อนด้วยไมโครคอนโทรลเลอร์ขั้นสูง (ESP32/Arduino) ประมวลผลข้อมูลเซ็นเซอร์เพื่อการทำงานที่แม่นยำ</p>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-8 transform hover:translate-x-2 transition-transform duration-300 delay-100">
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary">settings_suggest</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-lg">ซิงค์คลาวด์แบบเรียลไทม์</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">เชื่อมต่อกับเซิร์ฟเวอร์ Blynk Cloud ตลอดเวลาเพื่อการติดตาม มั่นใจได้ถึงการตอบสนองและควบคุมที่ดีที่สุด</p>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-8 transform hover:translate-x-2 transition-transform duration-300 delay-200">
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-3 rounded-lg border border-primary/30">
+<span class="material-symbols-outlined text-primary">directions_run</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-lg">การบำบัดด้วย TENS/EMS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">สร้างคลื่นไฟฟ้าความถี่ต่ำอย่างปลอดภัยผ่านโมดูล AD9833 ขยายสัญญาณเพื่อบรรเทากล้ามเนื้อเฉพาะจุดผ่านแผ่นอิเล็กโทรด</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Efficiency & Results (Break-even Style) -->
+<section class="py-24 px-container-padding-mobile md:px-container-padding-desktop relative border-t border-primary/20">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-8">ประสิทธิภาพและความคุ้มค่าที่พิสูจน์แล้ว</h2>
+<div class="glass-panel rounded-xl p-8 border border-primary/30 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex-1 text-left">
+<h3 class="font-body-lg text-body-lg text-primary font-bold mb-4">การลงทุนเพื่อสุขภาพ</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">SMART BACK PATCH เสนอทางเลือกที่คุ้มค่าแทนการทำกายภาพบำบัดบ่อยครั้ง โมเดลข้อมูลของเราแสดงให้เห็นถึงผลตอบแทนจากการลงทุนที่รวดเร็วทั้งในด้านการประหยัดค่าใช้จ่ายและการปรับปรุงคุณภาพชีวิต</p>
+<ul class="space-y-2 text-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> ลดความจำเป็นในการจัดการความปวดอย่างต่อเนื่อง</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> ทนทานต่อการใช้งานระยะยาว</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> ฟื้นฟูได้ทุกวันอย่างง่ายดาย</li>
+</ul>
+</div>
+<div class="flex-1 bg-surface/50 p-6 rounded-lg border border-outline/20 w-full">
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs text-on-surface-variant">ค่าใช้จ่าย</span>
+<span class="text-xs text-on-surface-variant">มูลค่าที่ได้รับคืน</span>
+</div>
+<div class="h-40 w-full relative border-l border-b border-outline/30">
+<!-- Stylized Graph Line -->
+<div class="absolute bottom-0 left-0 w-full h-full">
+<svg class="w-full h-full preserve-3d" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="drop-shadow-[0_0_5px_rgba(0,174,239,0.8)]" d="M0,100 L100,0" fill="none" stroke="#00aeef" stroke-width="2"></path>
+<path d="M0,80 L100,20" fill="none" stroke="#ffb4ab" stroke-dasharray="4" stroke-width="1"></path>
+</svg>
+</div>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-surface p-1 rounded text-xs text-primary border border-primary/30">จุดคุ้มทุน</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 blur-[150px]"></div>
+<div class="relative z-10 max-w-4xl mx-auto text-center px-container-padding-mobile">
+<h2 class="font-display-lg text-display-lg md:font-display-lg-mobile md:text-display-lg-mobile text-on-surface mb-8">หลังของคุณ. การเคลื่อนไหวของคุณ.<br/><span class="text-primary">การควบคุมของคุณ.</span></h2>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-10 py-5 rounded-full hover:bg-primary transition-colors glow-effect text-lg tracking-widest">เป็นเจ้าของ SMART BACK PATCH ของคุณ</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 px-container-desktop md:px-container-padding-mobile border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary opacity-50 mb-4">SMART BACK PATCH</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-8">© 2024 SMART BACK PATCH. PRECISION PERFORMANCE ENGINEERED.</p>
+</div>
+<div class="flex flex-col gap-3">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">เทคโนโลยี</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">วิธีการทำงาน</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">ประโยชน์</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">รีวิว</a>
+</div>
+<div class="flex flex-col gap-3">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">คำถามที่พบบ่อย</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">นโยบายความเป็นส่วนตัว</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-transform duration-200" href="#">ข้อกำหนดการให้บริการ</a>
+</div>
+</div>
+</footer>
+</body></html>
